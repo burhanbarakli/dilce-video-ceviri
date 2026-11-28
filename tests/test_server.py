@@ -54,9 +54,9 @@ class DataTests(unittest.TestCase):
 
     def test_local_mode_has_no_remote_api_code_or_key_fields(self):
         root=Path(__file__).resolve().parents[1]
-        self.assertNotIn('api.openai.com',(root/'server.py').read_text())
-        self.assertNotIn('apiKey',(root/'web/app.js').read_text())
-        self.assertIn('local_files_only=True',(root/'local_engine.py').read_text())
+        self.assertNotIn('api.openai.com',(root/'server.py').read_text(encoding='utf-8'))
+        self.assertNotIn('apiKey',(root/'web/app.js').read_text(encoding='utf-8'))
+        self.assertIn('local_files_only=True',(root/'local_engine.py').read_text(encoding='utf-8'))
 
     def test_sentence_is_kept_across_speech_model_segment_boundaries(self):
         def word(text,start,end):
@@ -186,11 +186,27 @@ class HTTPTests(unittest.TestCase):
 
     def test_unavailable_models_return_actionable_error(self):
         req=urllib.request.Request(self.url+'/api/jobs',data=b'x',headers={'X-App-Token':server.TOKEN},method='POST')
-        with patch.object(server,'models_ready',return_value=False):
+        with patch.object(server,'binary',return_value='ffmpeg'), patch.object(server,'models_ready',return_value=False), patch.object(server,'check_model_storage',return_value=Path('.')):
             with self.assertRaises(urllib.error.HTTPError) as ctx:
                 urllib.request.urlopen(req)
         self.assertEqual(ctx.exception.code,503)
         self.assertIn('Baslat',json.load(ctx.exception)['error'])
+
+    def test_missing_ffmpeg_has_its_own_setup_error(self):
+        req=urllib.request.Request(self.url+'/api/jobs',data=b'x',headers={'X-App-Token':server.TOKEN},method='POST')
+        with patch.object(server,'binary',return_value=None):
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                urllib.request.urlopen(req)
+        self.assertEqual(ctx.exception.code,503)
+        self.assertIn('FFmpeg',json.load(ctx.exception)['error'])
+
+    def test_disconnected_model_disk_has_its_own_setup_error(self):
+        req=urllib.request.Request(self.url+'/api/jobs',data=b'x',headers={'X-App-Token':server.TOKEN},method='POST')
+        with patch.object(server,'binary',return_value='ffmpeg'), patch.object(server,'models_ready',return_value=False), patch.object(server,'check_model_storage',side_effect=RuntimeError('Harici disk bağlı değil.')):
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                urllib.request.urlopen(req)
+        self.assertEqual(ctx.exception.code,503)
+        self.assertIn('disk bağlı değil',json.load(ctx.exception)['error'])
 
 
 if __name__=='__main__': unittest.main()

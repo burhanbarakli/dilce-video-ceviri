@@ -317,7 +317,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(404, {"error": "İşlem bulunamadı."})
         if not binary("ffmpeg") or not binary("ffprobe"):
             self.close_connection = True
-            return self.reply(503, {"error": "FFmpeg bulunamadı. Beni Oku dosyasındaki kurulum adımlarını uygulayın."})
+            return self.reply(503, {"error": "FFmpeg bulunamadı. README.md dosyasındaki kurulum adımlarını uygulayın."})
         if not local_ready():
             self.close_connection = True
             try:

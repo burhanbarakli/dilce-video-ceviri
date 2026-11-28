@@ -1,8 +1,19 @@
 """Shared locations for the portable local runtime (no network calls)."""
 import json
 import os
+import sys
 from pathlib import Path
 
+
+def configure_text_io():
+    """Console output and worker JSON pipes must use the same UTF-8 on Windows."""
+    os.environ["PYTHONUTF8"] = "1"
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+
+
+configure_text_io()
 ROOT = Path(__file__).resolve().parent
 
 
@@ -10,7 +21,7 @@ def runtime_dir():
     if os.environ.get("DILCE_RUNTIME_DIR"):
         return Path(os.environ["DILCE_RUNTIME_DIR"]).expanduser().resolve()
     try:
-        return Path(json.loads((ROOT / ".local-runtime.json").read_text())["path"])
+        return Path(json.loads((ROOT / ".local-runtime.json").read_text(encoding="utf-8"))["path"])
     except (OSError, ValueError, KeyError, TypeError):
         return ROOT / ".runtime"
 
@@ -24,7 +35,7 @@ def models_dir():
     if os.environ.get("DILCE_MODELS_DIR"):
         return Path(os.environ["DILCE_MODELS_DIR"]).expanduser().resolve()
     try:
-        return Path(json.loads((ROOT / ".model-storage.json").read_text())["path"])
+        return Path(json.loads((ROOT / ".model-storage.json").read_text(encoding="utf-8"))["path"])
     except (OSError, ValueError, KeyError, TypeError):
         return runtime_dir() / "models"
 

@@ -10,6 +10,7 @@ import subprocess
 import sys
 import threading
 import time
+import runtime_config  # UTF-8 for standalone probes and their parent process.
 from pathlib import Path
 
 _DLL_HANDLES = []
@@ -108,7 +109,7 @@ def get_hardware(refresh=False):
         if not refresh and _CACHE is not None and time.monotonic() - _CACHE_TIME < 300:
             return dict(_CACHE)
         try:
-            process = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--probe"], capture_output=True, text=True, timeout=35)
+            process = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--probe"], capture_output=True, text=True, encoding="utf-8", timeout=35)
             result = json.loads(process.stdout.strip().splitlines()[-1])
         except (OSError, ValueError, IndexError, subprocess.TimeoutExpired):
             result = {"os": platform.system(), "cpu": platform.machine(), "ram_gb": memory_gb(), "cuda_speech": False, "cuda_translation": False, "gpus": [], "vram_gb": 0, "compute_types": [], "note": "GPU kontrolü tamamlanamadı; otomatik mod CPU kullanır."}

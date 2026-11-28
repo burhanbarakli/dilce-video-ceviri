@@ -4,6 +4,35 @@
 
 **Ücretsiz, yerel ve API anahtarsızdır.** İlk kurulumda paketler ve modeller internetten indirilir. Sonraki çeviriler bilgisayarınızda yapılır. Sesli dublaj üretmez.
 
+## Codex veya Claude ile kurulum
+
+Aşağıdaki kutunun **kopyala** düğmesine basıp metni Codex'e veya bilgisayarında komut çalıştırabilen Claude'a yapıştırın. Dosya ve terminal erişimi açık bir oturum kullanın. İsterseniz [yalnız prompt dosyasını](KURULUM-PROMPTU.txt) da paylaşabilirsiniz.
+
+```text
+Bu projeyi bu bilgisayara kur ve çalışır durumda tarayıcıda aç:
+https://github.com/burhanbarakli/dilce-video-ceviri
+
+Sadece kurulum adımlarını anlatmakla kalma; terminal ve dosya erişiminle kurulumu gerçekleştir. Kaynak kodu, README.md ve MODELS.md dosyalarını okuyup projenin mevcut başlatıcısını kullan. Terminal/bilgisayar erişimin yoksa bunu açıkça belirt; kurulum tamamlanmış gibi davranma.
+
+1. İşletim sistemini, işlemci mimarisini, Python sürümünü, kullanılabilir GPU'yu ve boş disk alanını kontrol et. Bu depoya ait mevcut bir kopya varsa onu kullan; yerel değişiklikleri koru. Yoksa kullanıcıya ait uygun bir klasöre git clone ile indir. Aynı adlı başka klasörü silme veya üzerine yazma.
+
+2. Python 3.10–3.13 (tercihen 3.11/3.12), FFmpeg ve ffprobe hazır olsun. Eksik olanları işletim sisteminin güvenilir paket yöneticisi veya resmi kaynağından kur. Projenin bootstrap.py dosyası özel Python ortamını ve paketleri yönetsin. Yönetici parolası veya interaktif sistem izni gerekiyorsa gerekli adımı kısa ve açık anlat; parolamı sohbetten isteme.
+
+3. Büyük modeller için önce disk seç. Belirttiğim bir model klasörü varsa onu kullan. Yoksa bağlı, yazılabilir ve yeterli boş alanı olan tek bir uygun harici disk varsa o diskte Dilce/Modeller klasörünü kullan. Birden fazla uygun harici disk varsa yalnızca hangisini istediğimi sor. Harici disk yoksa projenin varsayılan .runtime/models klasörünü kullan. CPU kurulumu için paketlerle birlikte en az 4 GB, GPU seçeneğinde 8–10 GB alan ayır. Model yolunu --models-dir ile kaydet; var olan modelleri gereksiz yere tekrar indirme.
+
+4. Model seçimi Parakeet v3 + OPUS-MT olsun. Apple Silicon'da --accelerator auto ile MLX kullan. Uyumlu NVIDIA kartı ve sürücüsü varsa --accelerator cuda kullan; GPU kurulumu veya çıkarımı başarısız olursa --accelerator cpu ile devam et. Intel Mac ve GPU'suz sistemlerde CPU kullan. API anahtarı, abonelik veya bulut çeviri servisi ekleme.
+
+5. README'deki sisteme uygun Python komutuyla bootstrap.py başlatıcısını seçilen model klasörüyle önce --prepare-only kullanarak çalıştır. Parakeet, OPUS-MT ve yardımcı model dosyalarının indirilmesini ve doğrulanmasını bekle. İlk kurulum uzun sürebilir; kısa araç zaman aşımını kurulum hatası sayma. Gerçek hata varsa nedenini incele ve kurulumu tamamla. İlerlemeyi kısa mesajlarla bildir.
+
+6. Kurulumdan sonra başlatıcıyı --no-browser ile çalıştır ve sunucuyu açık tutacak bir süreç/oturum kullan. 8765 portu başka uygulamaya aitse onu kapatma; boş bir port seçip --port parametresi ver. Açık sunucu zaten bu Dilce kurulumuna aitse mevcut sunucuyu kullan.
+
+7. Gerçek sunucu adresinde /api/health yanıtını kontrol et: ffmpeg=true, modelsReady=true ve storageError boş olmalı. /api/settings üzerinden etkin modellerin Parakeet v3 + OPUS-MT ve seçilen model klasörünün doğru olduğunu doğrula; oturum token'ını rapora yazma. Chrome/Chromium'da http://127.0.0.1:PORT/ adresini açıp arayüzün yüklendiğini kontrol et. web/index.html dosyasını doğrudan açma. Tarayıcıya erişimin yoksa çalışır sunucunun tıklanabilir adresini ver.
+
+8. Kullanıcı bir İngilizce video verdiyse onunla altyazı üretimini de doğrula. Video verilmediyse yaptığın kontrolün kurulum, modeller ve arayüz kontrolü olduğunu belirt. Kullanıcıya ait videoyu dışarı yükleme. Sonunda açılan adresi, proje/model klasörlerini, kullanılan CPU/GPU'yu ve sonraki açılış komutunu kısa biçimde bildir. Sunucu çalışmaya devam etsin.
+```
+
+Manuel kurulum adımları aşağıdadır.
+
 ## Gerekenler
 
 - Windows 10/11 64 bit, macOS veya Linux.
@@ -210,7 +239,7 @@ python3 -m unittest discover -s tests -v
 node --test tests/test_exports.cjs
 ```
 
-Mantık/HTTP testleri gerçek model indirmez; sahte motor ve üretilen kısa ses kullanır. FFmpeg yoksa medya testleri atlanır. Model çıkarımı için yukarıdaki tam kurulum gerekir. İsteğe bağlı GitHub Actions şablonu [docs/ci.example.yml](docs/ci.example.yml) dosyasındadır. Etkinleştirme için [docs/CI.md](docs/CI.md) dosyasına bakın.
+Mantık/HTTP testleri gerçek model indirmez; sahte motor ve üretilen kısa ses kullanır. FFmpeg yoksa medya testleri atlanır. Model çıkarımı için yukarıdaki tam kurulum gerekir. GitHub Actions, her push ve pull request sonrasında Linux / Windows / macOS üzerinde bu hafif kontrolleri çalıştırır. Sonuçlar [Actions](https://github.com/burhanbarakli/dilce-video-ceviri/actions) sayfasındadır; kapsam ve elle çalıştırma [docs/CI.md](docs/CI.md) dosyasında anlatılır.
 
 Parakeet ONNX CPU ve OPUS-MT gerçek bir dakikalık kayıtla macOS'ta denenmiştir. NVIDIA CUDA ve Windows donanımındaki gerçek çıkarım ayrıca doğrulanmalıdır; CI testleri donanım hız ölçümü değildir.
 

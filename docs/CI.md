@@ -1,14 +1,16 @@
-# İsteğe bağlı GitHub Actions
+# Otomatik testler
 
-Uygulamanın kurulması veya çalışması için GitHub Actions gerekmez. Testleri yerelde çalıştırabilirsiniz:
+GitHub Actions `.github/workflows/ci.yml` dosyasıyla etkindir. Her push ve pull request sonrasında Linux, Windows ve macOS üzerinde hafif Python/HTTP testleri ve JavaScript altyazı dışa aktarma kontrolleri çalışır.
+
+[Sonuçları Actions sayfasında açın.](https://github.com/burhanbarakli/dilce-video-ceviri/actions)
+
+Elle çalıştırmak için **Actions → Kontroller → Run workflow** yolunu kullanın. Kurulumu veya uygulamayı kullanmak için Actions gerekmez; yerel test komutları:
 
 ```sh
 python3 -m unittest discover -s tests -v
 node --test tests/test_exports.cjs
 ```
 
-`ci.example.yml`, Linux / Windows / macOS üzerinde hafif Python ve JavaScript testlerini çalıştıran hazır şablondur. Model indirmez veya GPU hızını ölçmez.
+Bu kontroller büyük modelleri indirmez, gerçek model doğruluğunu veya GPU hızını ölçmez. Linux işinde FFmpeg kurulur; FFmpeg bulunmayan diğer ortamlarda medya testleri açıkça atlanır. NVIDIA GPU ile gerçek çıkarım ayrıca test edilmelidir.
 
-Depo sahibinin GitHub hesabında Actions açıksa, GitHub web düzenleyicisinde **Add file → Create new file** seçin, dosya adını `.github/workflows/ci.yml` yapın ve `docs/ci.example.yml` içeriğini yapıştırıp kaydedin. Sonuçlar **Actions** sekmesinde görünür. Git ile yüklerken kullanılan erişim anahtarının iş akışı yazma izni de olmalıdır.
-
-Bu depoda şablon varsayılan olarak etkin değildir. Şablonun bulunması tüm donanımlarda gerçek model çıkarımının doğrulandığı anlamına gelmez.
+`docs/ci.example.yml`, etkin dosyanın paylaşılabilir kopyasıdır. İş akışını değiştirmek için kullanılan Git erişim anahtarının workflow yazma izni gerekir; depo sahibi GitHub web düzenleyicisini de kullanabilir.
