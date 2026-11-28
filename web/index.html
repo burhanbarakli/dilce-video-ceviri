@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Videolarınızı Türkçeye çevirin, altyazıları düzenleyin ve indirin. Bilgisayarınızda çalışan video çeviri atölyesi.">
+  <title>Dilce · Türkçe Video Atölyesi</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-caption" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4m2 0h4M7 14h2m2 0h6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 3v4m-2-2h4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8Zm0 0v6h5M8 13h8m-8 4h5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Dilce ana sayfa"><span class="brand-icon"><svg><use href="#i-caption"/></svg></span>dilce<span class="brand-dot">.</span></a>
+    <span class="top-label">VİDEO ÇEVİRİ ATÖLYESİ</span>
+    <div class="top-actions"><span class="local-badge"><svg><use href="#i-lock"/></svg> Bilgisayarında çalışır</span><button class="text-button" id="settingsButton">Cihaz ve modeller</button><button class="text-button" id="helpButton">Nasıl kullanılır?</button></div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><div class="eyebrow">DÜNYAYI KENDİ DİLİNDE İZLE</div><h1>Videonu Türkçeye çevir.</h1><p>Videonu ekle. Türkçe altyazını düzenle. Anlamı kaçırmadan izle.</p></div>
+      <button class="secondary demo-button" id="demoButton"><svg><use href="#i-play"/></svg> Örnek çalışmayı aç</button>
+    </section>
+    <ol class="steps" aria-label="Çeviri adımları"><li class="current" id="step1"><span>1</span> Videoyu ekle</li><li id="step2"><span>2</span> Türkçeye çevir</li><li id="step3"><span>3</span> Düzenle ve indir</li></ol>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <div class="workspace">
+      <section class="video-card card" aria-label="Video yükleme ve önizleme">
+        <div class="card-heading"><h2>Videon</h2><span id="previewBadge" class="muted small">Henüz dosya seçilmedi</span></div>
+        <div class="screen" id="screen">
+          <div class="drop-zone" id="dropZone">
+            <span class="upload-icon"><svg><use href="#i-upload"/></svg></span>
+            <h3>Videonu buraya bırak</h3><p>ya da bilgisayarından bir dosya seç</p>
+            <button class="light-button" id="chooseButton">Video seç</button>
+            <span class="formats">MP4, MOV, MKV, WebM ve ses dosyaları · En fazla 2 GB</span>
+          </div>
+          <video id="video" controls playsinline preload="metadata" hidden aria-label="Altyazılı video önizlemesi"></video>
+          <div id="mediaFallback" class="media-fallback" hidden><svg><use href="#i-file"/></svg><h3>Dosyan çeviriye hazır</h3><p>Chrome bu dosyayı oynatamıyor. Altyazı ve metin üretmeye devam edebilirsin.</p></div>
+          <div class="demo-screen" id="demoScreen" hidden><span class="demo-kicker">DİLCE / ÖRNEK ÇALIŞMA</span><div class="demo-shape"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><h3>Yeni bir dil.<br>Aynı hikâye.</h3><p id="demoCaption">Örnek altyazılar aşağıda. Bir zaman etiketine dokun.</p></div>
+        </div>
+        <div class="video-bottom"><div class="file-info"><svg><use href="#i-file"/></svg><div><strong id="fileName">Her video, yeni bir hikâye.</strong><span id="fileMeta">Videonun görüntüsü bilgisayarında kalır.</span></div></div><button class="text-button" id="changeButton" hidden>Değiştir</button></div>
+        <input id="fileInput" type="file" accept="video/*,audio/*,.mkv,.avi,.m4v,.flac" hidden>
+        <div class="preview-note"><svg><use href="#i-caption"/></svg><span>Çeviri tamamlandığında Türkçe altyazı burada görünür.</span></div>
+      </section>
+      <aside class="settings card" aria-labelledby="settingsTitle">
+        <div class="card-heading"><h2 id="settingsTitle">Çeviri ayarları</h2><span class="small muted">Türkçe çıktı</span></div>
+        <div class="settings-body">
+          <div class="language-grid"><div class="target-label">Videonun dili<div class="target-language">İngilizce</div><input id="language" type="hidden" value="en"></div><div class="target-label">Çeviri dili<div class="target-language"><span class="tr-mark">TR</span> Türkçe <svg><use href="#i-check"/></svg></div></div></div>
+          <label class="field-label" for="style">İşlem tercihi</label><select id="style"><option value="balanced">Dengeli (önerilen)</option><option value="fast">Hızlı</option><option value="careful">Daha dikkatli</option></select>
+          <p class="field-note" id="engineSummary">Model ve cihaz seçimi için “Cihaz ve modeller”i aç.</p>
+          <div class="local-mode"><svg><use href="#i-lock"/></svg><div><strong>Ücretsiz ve bilgisayarında</strong><p>API anahtarı gerekmez. Video, ses ve metin dışarı gönderilmez.</p></div></div>
+          <p class="field-note">İlk açılışta dil modelleri indirilir. Kurulumdan sonra internet bağlantısı gerekmez. Bu sürüm İngilizceden Türkçeye çevirir.</p>
+          <div class="output-summary"><svg><use href="#i-caption"/></svg><div><strong>Altyazı + çevrilmiş metin</strong><span>SRT, VTT ve TXT olarak indir.</span></div></div>
+          <button id="translateButton" class="primary"><svg><use href="#i-spark"/></svg> Türkçeye çevir</button>
+          <p class="connection" id="connectionStatus" role="status">Yerel bağlantı kontrol ediliyor…</p>
+        </div>
+      </aside>
+    </div>
+    <section class="progress-card card" id="progressCard" aria-label="Çeviri ilerlemesi" hidden><div class="progress-top"><div><strong id="progressTitle" aria-live="polite">Dosya hazırlanıyor</strong><p id="progressDetail">Uzun videoların işlenmesi birkaç dakika sürebilir.</p></div><button class="secondary" id="cancelButton">İptal et</button></div><div id="progressTrack" class="progress-track" role="progressbar" aria-label="Çeviri ilerlemesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressFill"></div></div></section>
+    <section class="results card" id="results" aria-labelledby="resultsTitle">
+      <div class="results-heading"><div><div class="section-eyebrow">KELİMELER YERİNİ BULSUN</div><h2 id="resultsTitle">Türkçe çevirin</h2><p id="resultsMeta">Çeviriden sonra metni burada gözden geçirip düzenleyebilirsin.</p></div><div class="export-buttons"><button class="secondary export-button" data-format="srt" disabled><svg><use href="#i-download"/></svg> SRT</button><button class="secondary export-button" data-format="vtt" disabled>VTT</button><button class="secondary export-button" data-format="txt" disabled>Metin</button></div></div>
+      <div class="result-tools" id="resultTools" hidden><label class="search-box"><svg><use href="#i-search"/></svg><input type="search" id="searchInput" placeholder="Çeviride ara…" aria-label="Altyazılarda ara"></label><label class="original-toggle"><input type="checkbox" id="showOriginal" checked> Orijinal metni göster</label><button class="text-button" id="copyButton">Metni kopyala</button></div>
+      <div id="emptyResults" class="empty-results"><span class="empty-icon"><svg><use href="#i-caption"/></svg></span><h3>Hikâyenin Türkçesi burada.</h3><p>Bir video seçip çeviriyi başlat.<br>Altyazı zamanlarını ve metnini birlikte getiririz.</p></div>
+      <div id="subtitleList" class="subtitle-list" hidden></div>
+      <p id="noMatches" class="no-matches" hidden>Aramana uygun bir altyazı bulunamadı.</p>
+      <div id="resultsFooter" class="results-footer" hidden><svg><use href="#i-check"/></svg><span>Düzenlemelerin önizlemeye ve indirdiğin dosyalara yansır. Sayfayı kapatmadan sonucunu indir.</span></div>
+    </section>
+    <footer><span class="footer-brand">dilce.</span><p>Bir videodan, daha fazlasını anla.</p><button class="text-button" id="privacyButton"><svg><use href="#i-lock"/></svg> Verilerim nasıl işleniyor?</button></footer>
+  </main>
+  <dialog id="helpDialog"><div class="dialog-heading"><h2>Videodan Türkçe altyazıya.</h2><button class="icon-button close-dialog" aria-label="Pencereyi kapat"><svg><use href="#i-close"/></svg></button></div><ol class="help-list"><li><strong>Uygulamayı başlat.</strong> Mac’te <code>Baslat.command</code>, Windows’ta <code>Baslat.bat</code> dosyasını aç. İlk açılışta ücretsiz dil modelleri otomatik indirilir. Python 3.10–3.13 ve FFmpeg gerekir. Kurulum ayrıntıları paketteki README.md dosyasında.</li><li><strong>Videonu seç.</strong> Dosyanı sürükleyip bırak. Bu sürüm İngilizce konuşmaları Türkçeye çevirir.</li><li><strong>Türkçeye çevir.</strong> Ücretsiz yerel modeller konuşmayı yazıya döker ve Türkçeye çevirir. Bir anahtar veya hesap gerekmez. İşlem sırasında bu sekmeyi açık tut.</li><li><strong>Kontrol et ve indir.</strong> Zaman etiketine dokunarak videoda o ana git. Türkçe satırları düzenle. SRT/VTT altyazıyı veya TXT metni indir.</li></ol><p class="dialog-note">Video oynatıcı Türkçe altyazıyı gösterir. İndirilen SRT/VTT dosyası videodan ayrıdır; VLC gibi oynatıcılarda video ile birlikte açabilirsin. Otomatik çeviriyi kullanmadan önce gözden geçir.</p><button class="primary close-dialog">Tamam, başlayalım</button></dialog>
+  <dialog id="privacyDialog"><div class="dialog-heading"><h2>Her şey bilgisayarında.</h2><button class="icon-button close-dialog" aria-label="Pencereyi kapat"><svg><use href="#i-close"/></svg></button></div><p>Uygulama yalnızca bilgisayarındaki <code>127.0.0.1</code> adresinde çalışır. Video, ses ve konuşma metni dışarıya gönderilmez. Yerel konuşma ve çeviri modelleri kullanılır.</p><p>İlk kurulumda yazılım paketleri ve dil modelleri internetten indirilir. Kurulumdan sonraki çeviriler çevrimdışı yapılabilir. Hesap, abonelik veya API anahtarı gerekmez.</p><p>Video geçici bir yerel klasöre alınır. İşlem tamamlandığında, hata aldığında veya iptal tamamlandığında geçici medya dosyaları temizlenir. Çeviriyi sayfayı kapatmadan indir. Ani kapanmada sistemin geçici klasöründe dosya kalabilir.</p><button class="primary close-dialog">Anladım</button></dialog>
+  <dialog id="replaceDialog"><div class="dialog-heading"><h2>Yeni bir çalışma açılsın mı?</h2></div><p>Mevcut çeviri ekrandan kaldırılacak. Saklamak istiyorsan önce SRT veya metin olarak indir.</p><div class="dialog-actions"><button class="secondary" id="keepCurrent">Mevcut çalışmada kal</button><button class="primary" id="replaceCurrent">Yeni çalışmayı aç</button></div></dialog>
+  <dialog id="settingsDialog"><div class="dialog-heading"><h2>Cihaz ve modeller</h2><button class="icon-button close-dialog" aria-label="Pencereyi kapat"><svg><use href="#i-close"/></svg></button></div>
+    <p id="hardwareSummary" class="hardware-summary">Donanım kontrol ediliyor…</p>
+    <p id="modelStorageNote" class="field-note"></p>
+    <label class="field-label" for="deviceSelect">İşlemci seçimi</label><select id="deviceSelect"><option value="auto">Otomatik · Uyumlu GPU varsa kullan</option><option value="cpu">CPU · Ana işlemci</option><option value="gpu">GPU · Ekran kartı</option></select>
+    <p class="field-note">Otomatik modda GPU çalışmazsa CPU denenir. Windows GPU desteği NVIDIA CUDA içindir; AMD/Intel kartlarda CPU kullanılır.</p>
+    <label class="field-label" for="speechSelect">Sesi İngilizce yazıya döken model</label><select id="speechSelect"><option value="auto">Otomatik · Yüklü modellerden seç</option></select>
+    <p class="field-note" id="speechModelNote"></p><button class="secondary" id="downloadSpeech">Seçili konuşma modelini indir</button>
+    <label class="field-label" for="translationSelect">İngilizceden Türkçeye çeviri</label><select id="translationSelect"><option value="opus-mt">OPUS-MT · Mevcut model</option></select>
+    <p class="field-note">Parakeet konuşmayı yazıya döker; OPUS-MT İngilizce metni Türkçeye çevirir. İkisi de bilgisayarında çalışır.</p>
+    <p id="settingsMessage" role="status" class="dialog-note">Ayarlar sonraki videoda uygulanır.</p>
+    <div class="dialog-actions"><button class="secondary" id="cancelInstall" hidden>İndirmeyi iptal et</button><button class="primary" id="saveSettings">Seçimi kaydet</button></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

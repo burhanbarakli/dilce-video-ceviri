@@ -1,0 +1,34 @@
+# Private environments, model storage and per-computer paths
+.runtime/
+.venv/
+venv/
+models/
+.cache/
+.local-runtime.json
+.model-storage.json
+.accelerated-runtime.json
+.accelerated-runtime.tmp
+__pycache__/
+*.pyc
+*.tmp
+.DS_Store
+.env
+.env.*
+bin/
+# Never publish weights or user media
+*.bin
+*.safetensors
+*.onnx
+*.onnx.data
+*.npz
+*.pt
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.ogg

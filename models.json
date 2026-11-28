@@ -1,0 +1,139 @@
+{
+  "cpu": {
+    "repo": "istupakov/parakeet-tdt-0.6b-v3-onnx",
+    "revision": "8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce",
+    "directory": "parakeet-onnx-int8",
+    "files": {
+      "config.json": {
+        "bytes": 97
+      },
+      "encoder-model.int8.onnx": {
+        "bytes": 652183999,
+        "sha256": "6139d2fa7e1b086097b277c7149725edbab89cc7c7ae64b23c741be4055aff09"
+      },
+      "decoder_joint-model.int8.onnx": {
+        "bytes": 18202004,
+        "sha256": "eea7483ee3d1a30375daedc8ed83e3960c91b098812127a0d99d1c8977667a70"
+      },
+      "nemo128.onnx": {
+        "bytes": 139764,
+        "sha256": "a9fde1486ebfcc08f328d75ad4610c67835fea58c73ba57e3209a6f6cf019e9f"
+      },
+      "vocab.txt": {
+        "bytes": 93939
+      },
+      "README.md": {
+        "bytes": 1207
+      }
+    }
+  },
+  "cuda": {
+    "repo": "istupakov/parakeet-tdt-0.6b-v3-onnx",
+    "revision": "8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce",
+    "directory": "parakeet-onnx",
+    "files": {
+      "config.json": {
+        "bytes": 97
+      },
+      "encoder-model.onnx": {
+        "bytes": 41770866,
+        "sha256": "98a74b21b4cc0017c1e7030319a4a96f4a9506e50f0708f3a516d02a77c96bb1"
+      },
+      "encoder-model.onnx.data": {
+        "bytes": 2435420160,
+        "sha256": "9a22d372c51455c34f13405da2520baefb7125bd16981397561423ed32d24f36"
+      },
+      "decoder_joint-model.onnx": {
+        "bytes": 72520893,
+        "sha256": "e978ddf6688527182c10fde2eb4b83068421648985ef23f7a86be732be8706c1"
+      },
+      "nemo128.onnx": {
+        "bytes": 139764,
+        "sha256": "a9fde1486ebfcc08f328d75ad4610c67835fea58c73ba57e3209a6f6cf019e9f"
+      },
+      "vocab.txt": {
+        "bytes": 93939
+      },
+      "README.md": {
+        "bytes": 1207
+      }
+    }
+  },
+  "mlx": {
+    "repo": "mlx-community/parakeet-tdt-0.6b-v3",
+    "revision": "ed2b7e8c15f9aaa0b5772e2efb986255eaef7e15",
+    "directory": "parakeet-mlx",
+    "files": {
+      "config.json": {
+        "bytes": 244093
+      },
+      "model.safetensors": {
+        "bytes": 2508288736,
+        "sha256": "05e01c7f396c298cf7d23f61da7b504adeab698f0aaeafd9c82d198625464592"
+      },
+      "vocab.txt": {
+        "bytes": 46772
+      },
+      "README.md": {
+        "bytes": 1081
+      }
+    }
+  },
+  "translation": {
+    "repo": "Helsinki-NLP/opus-mt-tc-big-en-tr",
+    "revision": "e539fc16a8a1a0ea5950eb339b595bfcce990e90",
+    "directory": "opus-mt",
+    "files": {
+      "config.json": {
+        "bytes": 1137
+      },
+      "generation_config.json": {
+        "bytes": 301
+      },
+      "pytorch_model.bin": {
+        "bytes": 469780741,
+        "sha256": "7bc7e1973431752bcbb083c090c3c8f1e6eb3389d2e2e0faf9bf1a85d969a789"
+      },
+      "source.spm": {
+        "bytes": 796953,
+        "sha256": "180d3f94ddfee5585d78b702290ded0f4f9bd40f299349c8383b32a579fefad4"
+      },
+      "target.spm": {
+        "bytes": 833391,
+        "sha256": "cd0c475692178b6c626aadaef01bd8f98d8053946938e4e67005fc1e4811d797"
+      },
+      "vocab.json": {
+        "bytes": 1501287
+      },
+      "tokenizer_config.json": {
+        "bytes": 337
+      },
+      "special_tokens_map.json": {
+        "bytes": 65
+      },
+      "README.md": {
+        "bytes": 7151
+      }
+    }
+  },
+  "vad": {
+    "repo": "istupakov/silero-vad-onnx",
+    "revision": "b3e3ee3cce4c11ceb63b1a0b229d916069c1ddf6",
+    "directory": "silero-vad",
+    "files": {
+      "LICENSE.txt": {
+        "bytes": 1075
+      },
+      "README.md": {
+        "bytes": 576
+      },
+      "config.json": {
+        "bytes": 30
+      },
+      "silero_vad.onnx": {
+        "bytes": 2327524,
+        "sha256": "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3"
+      }
+    }
+  }
+}
