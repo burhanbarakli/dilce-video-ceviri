@@ -8,7 +8,7 @@ from pathlib import Path
 def configure_text_io():
     """Console output and worker JSON pipes must use the same UTF-8 on Windows."""
     os.environ["PYTHONUTF8"] = "1"
-    for stream in (sys.stdout, sys.stderr):
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
 
